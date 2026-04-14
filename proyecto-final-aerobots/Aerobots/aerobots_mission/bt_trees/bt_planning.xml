@@ -1,0 +1,80 @@
+<?xml version="1.0"?>
+<root main_tree_to_execute="PlanningBT">
+  <BehaviorTree ID="PlanningBT">
+    <Sequence name="Planificacion">
+
+      <Fallback name="SeleccionarDestino">
+
+        <Sequence name="OpcionTicketTexto">
+          <BlackboardCheckString
+            value_A="{user_choice}"
+            value_B="ticket"
+            return_on_mismatch="FAILURE"/>
+          <SetBlackboard output_key="destination" value="ticket"/>
+        </Sequence>
+
+        <Sequence name="OpcionNavigateTexto">
+          <BlackboardCheckString
+            value_A="{user_choice}"
+            value_B="navigate"
+            return_on_mismatch="FAILURE"/>
+          <SetBlackboard output_key="destination" value="navigate"/>
+        </Sequence>
+
+        <Sequence name="OpcionBoardTexto">
+          <BlackboardCheckString
+            value_A="{user_choice}"
+            value_B="board"
+            return_on_mismatch="FAILURE"/>
+          <SetBlackboard output_key="destination" value="board"/>
+        </Sequence>
+
+        <Sequence name="OpcionWaitingTexto">
+          <BlackboardCheckString
+            value_A="{user_choice}"
+            value_B="waiting"
+            return_on_mismatch="FAILURE"/>
+          <SetBlackboard output_key="destination" value="waiting"/>
+        </Sequence>
+
+        <Sequence name="Opcion1">
+          <BlackboardCheckString
+            value_A="{user_choice}"
+            value_B="1"
+            return_on_mismatch="FAILURE"/>
+          <SetBlackboard output_key="destination" value="ticket"/>
+        </Sequence>
+
+        <Sequence name="Opcion2">
+          <BlackboardCheckString
+            value_A="{user_choice}"
+            value_B="2"
+            return_on_mismatch="FAILURE"/>
+          <SetBlackboard output_key="destination" value="navigate"/>
+        </Sequence>
+
+        <Sequence name="Opcion3">
+          <BlackboardCheckString
+            value_A="{user_choice}"
+            value_B="3"
+            return_on_mismatch="FAILURE"/>
+          <SetBlackboard output_key="destination" value="board"/>
+        </Sequence>
+
+        <Sequence name="Opcion4">
+          <BlackboardCheckString
+            value_A="{user_choice}"
+            value_B="4"
+            return_on_mismatch="FAILURE"/>
+          <SetBlackboard output_key="destination" value="waiting"/>
+        </Sequence>
+
+      </Fallback>
+
+      <CalcularRuta
+        destination="{destination}"
+        route_status="{route_status}"/>
+
+    </Sequence>
+  </BehaviorTree>
+</root>

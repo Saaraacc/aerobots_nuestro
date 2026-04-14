@@ -1,0 +1,50 @@
+<?xml version="1.0"?>
+<!--
+  BT_INTERACTION — Gestiona el diálogo con el usuario.
+  
+  Flujo:
+    1. Saludar
+    2. Mostrar opciones
+    3. Esperar respuesta (timeout 10s)
+    4. Validar respuesta
+       - Si falla: Repetir pregunta (hasta 3 intentos)
+  
+  SUCCESS → FSM dispara USER_OPTION → transición a PLANNING
+  FAILURE → FSM hace recovery → volver a INTERACTION
+-->
+<root main_tree_to_execute="InteractionBT">
+  <BehaviorTree ID="InteractionBT">
+    <Sequence name="DialogoCompleto">
+
+      <!-- Paso 1: Saludo inicial -->
+      <SaludarUsuario greeting_msg="{greeting_msg}"/>
+
+      <!-- Paso 2: Mostrar menú de opciones -->
+      <MostrarOpciones/>
+
+      <!-- Paso 3+4: Esperar y validar (con recovery ante no-entendimiento) -->
+      <RetryUntilSuccesful num_attempts="3">
+        <Sequence name="EsperarYValidar">
+
+          <!-- Espera respuesta del usuario con timeout de 10 segundos -->
+          <EsperarRespuesta
+            user_choice="{user_choice}"
+            timeout_sec="10"/>
+
+          <!-- Valida que la opción sea reconocida -->
+          <Fallback name="ValidarConRecovery">
+            <ValidarRespuesta user_choice="{user_choice}"/>
+            <!-- Si no es válida, repetir la pregunta -->
+            <Sequence>
+              <RepetirPregunta retry_count="{retry_count}"/>
+              <!-- Forzar FAILURE para reintentar el loop -->
+              <AlwaysFailure/>
+            </Sequence>
+          </Fallback>
+
+        </Sequence>
+      </RetryUntilSuccesful>
+
+    </Sequence>
+  </BehaviorTree>
+</root>

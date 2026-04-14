@@ -1,0 +1,24 @@
+IDLE
+ └─(person_detected)→ INTERACTION
+
+INTERACTION
+ ├─(user_option / tarea ok)→ PLANNING
+ └─(fallo tarea)→ RECOVERY
+
+PLANNING
+ ├─(route_calculated / tarea ok)→ NAVIGATION
+ └─(fallo tarea)→ RECOVERY
+
+NAVIGATION
+ ├─(destination_reached / tarea ok)→ FINAL
+ ├─(user_lost)→ RECOVERY
+ └─(fallo tarea)→ RECOVERY
+
+RECOVERY
+ └─(recovery)→ INTERACTION
+
+EMERGENCY
+ └─(emergency_resolved)→ FINAL
+
+CUALQUIER ESTADO
+ └─(emergency)→ EMERGENCY

@@ -1,0 +1,34 @@
+<?xml version="1.0"?>
+<!--
+  BT_EMERGENCY — Máxima prioridad. Guía al usuario a la salida de emergencia.
+  
+  Flujo:
+    1. Cancelar todas las tareas activas
+    2. Calcular ruta a salida más cercana
+    3. Navegar a la salida
+    4. Confirmar llegada y notificar
+  
+  Este BT es IRREVERSIBLE una vez activado.
+  Solo puede ser detenido por shutdown del nodo.
+-->
+<root main_tree_to_execute="EmergencyBT">
+  <BehaviorTree ID="EmergencyBT">
+    <Sequence name="ProtocoloEmergencia">
+
+      <!-- Paso 1: Cancelar todo lo que estaba en curso -->
+      <CancelarTareas/>
+
+      <!-- Paso 2: Calcular la salida de emergencia más cercana -->
+      <CalcularRutaEmergencia emergency_exit="{emergency_exit}"/>
+
+      <!-- Paso 3: Navegar a la salida (con retry si falla la primera vez) -->
+      <RetryUntilSuccesful num_attempts="3">
+        <NavegarSalida emergency_exit="{emergency_exit}"/>
+      </RetryUntilSuccesful>
+
+      <!-- Paso 4: Confirmar llegada segura -->
+      <ConfirmarLlegada/>
+
+    </Sequence>
+  </BehaviorTree>
+</root>

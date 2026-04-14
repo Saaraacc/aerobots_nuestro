@@ -1,0 +1,31 @@
+<?xml version="1.0"?>
+<root main_tree_to_execute="NavigationBT">
+  <BehaviorTree ID="NavigationBT">
+    <Sequence name="NavegacionCompleta">
+
+      <Parallel
+        name="NavYSupervision"
+        success_threshold="2"
+        failure_threshold="1">
+
+        <Sequence name="RutaAlDestino">
+          <SeguirRuta destination="{resolved_destination}"/>
+          <LlegarDestino/>
+        </Sequence>
+
+        <SubTree ID="SupervisionBT"/>
+      </Parallel>
+
+    </Sequence>
+  </BehaviorTree>
+
+  <BehaviorTree ID="SupervisionBT">
+    <Fallback name="ComprobarUsuario">
+      <UsuarioCerca max_distance="2.5"/>
+      <Sequence name="RecuperarUsuario">
+        <AvisarUsuario/>
+        <EsperarUsuario wait_sec="5"/>
+      </Sequence>
+    </Fallback>
+  </BehaviorTree>
+</root>
